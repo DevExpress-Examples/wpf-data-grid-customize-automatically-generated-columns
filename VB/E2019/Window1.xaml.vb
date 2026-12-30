@@ -18,10 +18,10 @@ Namespace E2019
             For Each column As GridColumn In Me.grid.Columns
                 Select Case column.FieldName
                     Case "IssueName"
-                        column.CellTemplate = TryCast(Application.Current.MainWindow.Resources("IssueNameTemplate"), DataTemplate)
+                        column.CellTemplate = CType(Resources("IssueNameTemplate"), DataTemplate)
                         column.SortOrder = DevExpress.Data.ColumnSortOrder.Ascending
                     Case "IssueType"
-                        column.CellTemplate = TryCast(Application.Current.MainWindow.Resources("IssueTypeTemplate"), DataTemplate)
+                        column.CellTemplate = CType(Resources("IssueTypeTemplate"), DataTemplate)
                     Case "ID"
                         column.Visible = False
                 End Select
@@ -59,7 +59,7 @@ Namespace E2019
             If value Is Nothing Then Return Nothing
             Dim issueType As String = value.ToString()
             If Equals(issueType, "Bug") Then Return New SolidColorBrush(Colors.Red)
-            Return New SolidColorBrush(Colors.Black)
+            Return DependencyProperty.UnsetValue
         End Function
 
         Public Function ConvertBack(ByVal value As Object, ByVal targetType As System.Type, ByVal parameter As Object, ByVal culture As System.Globalization.CultureInfo) As Object Implements IValueConverter.ConvertBack
