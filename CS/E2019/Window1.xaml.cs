@@ -15,11 +15,11 @@ namespace E2019 {
             foreach (GridColumn column in grid.Columns) {
                 switch (column.FieldName) {
                     case "IssueName":
-                        column.CellTemplate = Application.Current.MainWindow.Resources["IssueNameTemplate"] as DataTemplate;
+                        column.CellTemplate = (DataTemplate)Resources["IssueNameTemplate"];
                         column.SortOrder = DevExpress.Data.ColumnSortOrder.Ascending;
                         break;
                     case "IssueType":
-                        column.CellTemplate = Application.Current.MainWindow.Resources["IssueTypeTemplate"] as DataTemplate;
+                        column.CellTemplate = (DataTemplate)Resources["IssueTypeTemplate"];
                         break;
                     case "ID":
                         column.Visible = false;
@@ -66,7 +66,7 @@ namespace E2019 {
             if (issueType == "Bug")
                 return new SolidColorBrush(Colors.Red);
 
-            return new SolidColorBrush(Colors.Black);
+            return DependencyProperty.UnsetValue;
         }
 
         public object ConvertBack(object value, System.Type targetType, object parameter, System.Globalization.CultureInfo culture) {
